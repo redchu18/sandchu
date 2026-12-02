@@ -11,7 +11,6 @@ const GameContainer = () => {
 
     const gamePausedRef = useRef(false); // The default state is false
     const setGamePaused = (state) => {
-        console.log("I have been clicked!!!" + state);
         gamePausedRef.current = state;
     }
 
@@ -49,7 +48,12 @@ const GameContainer = () => {
                 >
                     A falling sand game.
                 </Typography>
-                <Link href={"https://github.com/redchu18/sandchu"} variant="body2">
+                <Link 
+                    href={"https://github.com/redchu18/sandchu"} 
+                    variant="body2"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                >
                     {"github.com/redchu18/sandchu"}
                 </Link>
             </Box>
