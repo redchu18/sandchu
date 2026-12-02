@@ -95,7 +95,7 @@ const elementButtonProperties = {
 }
 
 const ElementButtons = ({ setSelectedElement }) => {
-    const [selectedButton, setSelectedButton] = useState(1);
+    const [selectedButton, setSelectedButton] = useState('1');
     const buttonArray = [];
 
     for (const id in elementButtonProperties) {

@@ -58,7 +58,7 @@ function Canvas({
         window.addEventListener('resize', setCanvasContext);
 
         // handle mouseMove
-        const updateMousePosition = (e) => {
+        const updatePointerPosition = (e) => {
             const rect = canvas.getBoundingClientRect();
 
             const canvasX = e.clientX - rect.left;
@@ -67,20 +67,23 @@ function Canvas({
             mouseRef.current.x = Math.floor((canvasX / rect.width) * gridSize.width);
             mouseRef.current.y = Math.floor((canvasY / rect.height) * gridSize.height);
         };
-        canvas.addEventListener('mousemove', updateMousePosition);
+        canvas.addEventListener('pointermove', updatePointerPosition);
 
         // handle mouseDown
-        const updateMouseDown = () => {
+        const updatePointerDown = (e) => {
+            updatePointerPosition(e)
             mouseRef.current.down = true;
         }
-        canvas.addEventListener('mousedown', updateMouseDown);
+        canvas.addEventListener('pointerdown', updatePointerDown);
 
         // handle mouseLeave and mouse up
-        const updateMouseUp = () => {
+        const updatePointerUp = () => {
             mouseRef.current.down = false;
         }
-        canvas.addEventListener('mouseleave', updateMouseUp);
-        canvas.addEventListener('mouseup', updateMouseUp);
+        canvas.addEventListener('pointercancel', updatePointerUp);
+        canvas.addEventListener('pointerup', updatePointerUp);
+        canvas.addEventListener('mouseleave', updatePointerUp);
+        canvas.addEventListener('pointerleave', updatePointerUp);
 
         // begin animation
         context.canvas.width = canvas.clientWidth;
@@ -96,7 +99,8 @@ function Canvas({
                 width: '100%',
                 aspectRatio: '1 / 1',
                 display: 'block',
-                border: '1px solid #ccc'
+                border: '1px solid #ccc',
+                touchAction: 'none'
             }}
         />
     );
