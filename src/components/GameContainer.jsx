@@ -1,4 +1,4 @@
-import { Box, Card, Typography } from "@mui/material";
+import { Box, Card, Link, Typography } from "@mui/material";
 import Canvas from "./Canvas";
 import ControlBox from "./ControlBox";
 import { useRef } from "react";
@@ -49,6 +49,9 @@ const GameContainer = () => {
                 >
                     A falling sand game.
                 </Typography>
+                <Link href={"https://github.com/redchu18/sandchu"} variant="body2">
+                    {"github.com/redchu18/sandchu"}
+                </Link>
             </Box>
             <Canvas 
                 selectedElementRef={selectedElementRef} 
