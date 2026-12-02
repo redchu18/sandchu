@@ -1,5 +1,6 @@
 import { element, elementProps } from './element';
 import { SAVED_ARRAY, setSavedArray } from './saved';
+import examples from "./examples.json";
 
 export default class ColorGrid {
 
@@ -104,5 +105,10 @@ export default class ColorGrid {
   // save current state
   saveState() {
     setSavedArray([...this.grid]);
+  }
+
+  loadExample(exampleId) {
+    this.grid = [...examples[exampleId]];
+    this.readyReadGrid();
   }
 }

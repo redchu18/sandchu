@@ -89,6 +89,7 @@ function Canvas({
         context.canvas.width = canvas.clientWidth;
         context.canvas.height = canvas.clientHeight;
         context.imageSmoothingEnabled = false;
+        colorGrid.loadSavedGrid();
         requestAnimationFrame(animate);
     }, []);
 

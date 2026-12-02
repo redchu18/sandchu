@@ -7,6 +7,10 @@ const ControlButtons = ({ setGamePaused, colorGridRef }) => {
 
     const [buttonGameStatePaused, setButtonGameStatePaused] = useState(false);
 
+    const loadExampleHandler = (id) => {
+        colorGridRef.current.loadExample(id);
+    };
+
     return (
         <Box
             sx={{
@@ -64,6 +68,24 @@ const ControlButtons = ({ setGamePaused, colorGridRef }) => {
                 }}
             >
                 Clear All
+            </Button>
+
+            <Button
+                onClick={() => loadExampleHandler(1)}
+            >
+                Example 1
+            </Button>
+
+            <Button
+                onClick={() => loadExampleHandler(2)}
+            >
+                Example 2
+            </Button>
+
+            <Button
+                onClick={() => loadExampleHandler(3)}
+            >
+                Example 3
             </Button>
         </Box>
     );
