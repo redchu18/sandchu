@@ -1,7 +1,10 @@
-class ColorGrid {
+import { element, elementProps } from './element';
+import { SAVED_ARRAY, setSavedArray } from './saved';
 
-  readGrid = new Array();
-  grid = new Array(); 
+export default class ColorGrid {
+
+  readGrid = [];
+  grid = [];
 
   constructor(width, height) {
     this.height = height;
@@ -19,7 +22,7 @@ class ColorGrid {
     if (x >= 0 && x < this.width && y >= 0 && y < this.height) {
       this.grid[this.calculateIndexPosition(x, y)] = elementId;
     }
-  } 
+  }
 
   // Get the pixel at location xys
   getPixel(x, y) {
@@ -43,22 +46,28 @@ class ColorGrid {
 
   // Check if cell is empty
   isEmpty(x, y) {
-    return this.isInBounds(x, y) && this.getPixel(x, y) == element.emptyId;
+    return this.isInBounds(x, y) && this.getPixel(x, y) === element.emptyId;
+  }
+
+  // swap two pixels
+  swapPixel(x1, y1, x2, y2) {
+    const pixel = this.getPixel(x1, y1);
+    this.setPixel(x1, y1, this.getPixel(x2, y2));
+    this.setPixel(x2, y2, pixel);
   }
 
   // Returns whether or not a pixel has a certain id
   isPixel(x, y, pixelId) {
-    return this.isInBounds(x, y) && this.getReadGridPixelId(x, y) == pixelId;
+    return this.isInBounds(x, y) && this.getReadGridPixelId(x, y) === pixelId;
   }
 
-  // Initializes "grid" field into a 2D array. The elements of the 2D array is an array of length 4, representing RGBA colors
   resetGrid() {
     this.grid = [];
     for (let i = 0; i < this.width; i++) {
       for (let j = 0; j < this.height; j++) {
         this.grid.push(element.emptyId);
       }
-    } 
+    }
   }
 
   // Set pixels to color a square using xy location, color and length
@@ -66,7 +75,7 @@ class ColorGrid {
     const startingX = x;
     for (let i = 0; i < length; i++) {
       for (let j = 0; j < length; j++) {
-        if (this.isEmpty(x, y) || elementId == element.emptyId) {
+        if (this.isEmpty(x, y) || elementId === element.emptyId) {
           this.setPixel(x, y, elementId);
         }
         x++;
@@ -76,32 +85,24 @@ class ColorGrid {
     }
   }
 
-  // Swap pixel
-  swapPixel(x1, y1, x2, y2) {
-    const pixel = this.getPixel(x1, y1);
-    this.setPixel(x1, y1, this.getPixel(x2, y2));
-    this.setPixel(x2, y2, pixel);
-  }
-
-  // Load saved state
-  loadSavedGrid() {
-    this.grid = [...savedArray];
-    this.readyReadGrid();
-  }
-
-  // save current state
-  saveState() {
-    savedArray = [...this.grid];
-  }
-
   // Return "grid" values as one array
   // The returned value will be converted into UInt8ClampedArray for putImageData()
   getColorArray() {
-    const colorArray = new Array();
+    const colorArray = [];
     this.grid.forEach((elementId) => {
       colorArray.push(...elementProps[elementId].color);
     });
     return Uint8ClampedArray.from(colorArray);
   }
 
+  // Load saved state
+  loadSavedGrid() {
+    this.grid = [...SAVED_ARRAY];
+    this.readyReadGrid();
+  }
+
+  // save current state
+  saveState() {
+    setSavedArray([...this.grid]);
+  }
 }

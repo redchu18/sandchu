@@ -1,5 +1,3 @@
-const elementCount = 18;
-
 const element = {
   ashId: 17,
   ablazeCharcoalId: 16,
@@ -173,3 +171,5 @@ const elementProps = {
     density: 0
   }
 }
+
+export {element, elementProps};
